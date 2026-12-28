@@ -1,0 +1,6 @@
+{
+  "name": "XO ARENA",
+  "description": "Persian RTL strategy game XO ARENA with 3x3, 6x6, 9x9, and 12x12 boards, exact minimax and heuristic AI, three persistent themes, 26 screens, 15s reconnection state machine, and full architecture audit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

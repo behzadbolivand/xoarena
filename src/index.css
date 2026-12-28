@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Persistent 3-theme design tokens for XO ARENA */
+:root,
+[data-theme="classic"] {
+  --bg: #FFFFFF;
+  --surface: #F7F6F3;
+  --surface-elevated: #FFFFFF;
+  --text: #111111;
+  --text-secondary: #777777;
+  --accent: #D6B66C;
+  --accent-strong: #B8933F;
+  --accent-ink: #111111;
+  --border: #E6E3DC;
+  --board-bg: #FAF9F6;
+  --cell-bg: #FFFFFF;
+  --cell-hover: #F2EFE8;
+  --cell-win: rgba(214, 182, 108, 0.22);
+  --cell-last: rgba(214, 182, 108, 0.14);
+  --danger: #DC2626;
+  --danger-bg: rgba(220, 38, 38, 0.08);
+  --success: #15803D;
+  --success-bg: rgba(21, 128, 61, 0.09);
+  --mark-x: #398BFF;
+  --mark-o: #FF704F;
+  --shadow-soft: 0 10px 30px rgba(17, 17, 17, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #171717;
+  --surface: #202020;
+  --surface-elevated: #262626;
+  --text: #FFFFFF;
+  --text-secondary: #A6A6A6;
+  --accent: #D6B66C;
+  --accent-strong: #E4C883;
+  --accent-ink: #111111;
+  --border: #303030;
+  --board-bg: #1C1C1C;
+  --cell-bg: #232323;
+  --cell-hover: #2C2C2C;
+  --cell-win: rgba(214, 182, 108, 0.25);
+  --cell-last: rgba(214, 182, 108, 0.16);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.12);
+  --mark-x: #398BFF;
+  --mark-o: #FF704F;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="black-gold"] {
+  --bg: #111111;
+  --surface: #181611;
+  --surface-elevated: #1F1B13;
+  --text: #F7EFE0;
+  --text-secondary: #B9A370;
+  --accent: #D6B66C;
+  --accent-strong: #E8CB80;
+  --accent-ink: #111111;
+  --border: #3A311D;
+  --board-bg: #14120D;
+  --cell-bg: #19160F;
+  --cell-hover: #242014;
+  --cell-win: rgba(214, 182, 108, 0.28);
+  --cell-last: rgba(214, 182, 108, 0.17);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --success: #E5C77A;
+  --success-bg: rgba(214, 182, 108, 0.14);
+  --mark-x: #398BFF;
+  --mark-o: #FF704F;
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-brand {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-mono-ltr {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes markPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes winPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.9;
+  }
+}
+
+@keyframes panelFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mark {
+  animation: markPop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-win {
+  animation: winPulse 900ms ease-in-out infinite;
+}
+
+.animate-panel {
+  animation: panelFade 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mark,
+  .animate-win,
+  .animate-panel {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
